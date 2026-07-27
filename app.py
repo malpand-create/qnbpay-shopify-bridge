@@ -33,7 +33,7 @@ from shopify_client import ShopifyClient
 load_dotenv()
 
 # Sürüm — çalışan kodun doğru dosyalar olduğunu teyit etmek için.
-APP_VERSION = "2.3"
+APP_VERSION = "2.4"
 
 # template_folder="." → pay.html ve result.html uygulama köküyle aynı dizinde
 # (GitHub web yüklemesinde alt klasör karışıklığını önlemek için düz yapı).
@@ -84,6 +84,27 @@ def new_invoice_id(order_id: str) -> str:
 # ---------------------------------------------------------------------------
 # Rotalar
 # ---------------------------------------------------------------------------
+
+@app.get("/start")
+def start():
+    """Teşekkür sayfasından çağrılan giriş noktası: /start?order_id=<id>
+
+    Siparişi Shopify'dan doğrular; ödenmemişse imzalı /pay linkine yönlendirir.
+    İmza (sig) burada SUNUCU tarafında üretildiği için PAY_LINK_SECRET
+    teşekkür sayfası JavaScript'ine hiç ifşa edilmez.
+    """
+    order_id = (request.args.get("order_id") or "").strip()
+    if not order_id.isdigit():
+        abort(400)
+    order = SHOPIFY.get_order(order_gid(order_id))
+    if order is None:
+        abort(404)
+    if order["displayFinancialStatus"] not in ("PENDING", "AUTHORIZED", "PARTIALLY_PAID"):
+        return render_template("result.html", success=True,
+                               message="Bu siparişin ödemesi zaten alınmış görünüyor.",
+                               order_name=order["name"])
+    return redirect(f"/pay/{order_id}?sig={sign_order(order_id)}")
+
 
 @app.get("/pay/<order_id>")
 def pay(order_id):
