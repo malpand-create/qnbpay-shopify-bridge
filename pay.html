@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Güvenli Ödeme — {{ order_name }}</title>
+  <style>
+    :root { color-scheme: light; }
+    body { font-family: -apple-system, "Segoe UI", Roboto, sans-serif;
+           background: #f4f5f7; margin: 0; display: flex; justify-content: center; }
+    .card { background: #fff; border-radius: 12px; box-shadow: 0 2px 12px rgba(0,0,0,.08);
+            max-width: 420px; width: 100%; margin: 48px 16px; padding: 28px; }
+    h1 { font-size: 1.15rem; margin: 0 0 4px; }
+    .sub { color: #666; font-size: .9rem; margin-bottom: 20px; }
+    label { display: block; font-size: .8rem; font-weight: 600; margin: 14px 0 4px; color: #333; }
+    input { width: 100%; box-sizing: border-box; padding: 10px 12px; border: 1px solid #ccc;
+            border-radius: 8px; font-size: .95rem; }
+    .row { display: flex; gap: 12px; }
+    .row > div { flex: 1; }
+    button { width: 100%; margin-top: 22px; padding: 12px; border: 0; border-radius: 8px;
+             background: #4b2d83; color: #fff; font-size: 1rem; font-weight: 600; cursor: pointer; }
+    .total { text-align: center; font-size: 1.3rem; font-weight: 700; margin: 8px 0 0; }
+    .secure { text-align: center; color: #888; font-size: .75rem; margin-top: 14px; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Sipariş {{ order_name }} için ödeme</h1>
+    <div class="sub">Kart bilgileriniz doğrudan QNBpay güvenli ödeme altyapısına iletilir.</div>
+    <div class="total">{{ total }} {{ currency }}</div>
+
+    <!-- Form doğrudan QNBpay'e post edilir; kart verisi ara sunucuya uğramaz. -->
+    <form method="POST" action="{{ action_url }}" autocomplete="off">
+      {% for key, value in fields.items() %}
+      <input type="hidden" name="{{ key }}" value="{{ value }}">
+      {% endfor %}
+
+      <label for="cc_holder_name">Kart Üzerindeki İsim</label>
+      <input id="cc_holder_name" name="cc_holder_name" required>
+
+      <label for="cc_no">Kart Numarası</label>
+      <input id="cc_no" name="cc_no" inputmode="numeric" minlength="15" maxlength="16" required>
+
+      <div class="row">
+        <div>
+          <label for="expiry_month">Ay</label>
+          <input id="expiry_month" name="expiry_month" placeholder="AA" maxlength="2" required>
+        </div>
+        <div>
+          <label for="expiry_year">Yıl</label>
+          <input id="expiry_year" name="expiry_year" placeholder="YYYY" maxlength="4" required>
+        </div>
+        <div>
+          <label for="cvv">CVV</label>
+          <input id="cvv" name="cvv" inputmode="numeric" maxlength="4" required>
+        </div>
+      </div>
+
+      <button type="submit">3D Secure ile Öde</button>
+    </form>
+    <div class="secure">256-bit SSL • 3D Secure • QNBpay altyapısı</div>
+  </div>
+</body>
+</html>

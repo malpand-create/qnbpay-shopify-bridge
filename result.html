@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ödeme Sonucu</title>
+  <style>
+    body { font-family: -apple-system, "Segoe UI", Roboto, sans-serif;
+           background: #f4f5f7; margin: 0; display: flex; justify-content: center; }
+    .card { background: #fff; border-radius: 12px; box-shadow: 0 2px 12px rgba(0,0,0,.08);
+            max-width: 420px; width: 100%; margin: 64px 16px; padding: 32px; text-align: center; }
+    .icon { font-size: 3rem; }
+    h1 { font-size: 1.2rem; }
+    p { color: #555; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="icon">{{ "✅" if success else "⚠️" }}</div>
+    <h1>{{ "Ödeme Başarılı" if success else "Ödeme Tamamlanamadı" }}</h1>
+    {% if order_name %}<p>Sipariş: <strong>{{ order_name }}</strong></p>{% endif %}
+    <p>{{ message }}</p>
+  </div>
+</body>
+</html>

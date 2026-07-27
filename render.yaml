@@ -1,0 +1,39 @@
+# Render Blueprint — QNBpay ↔ Shopify ara yazılımı
+# Render panelinde "New +" → "Blueprint" ile bu dosya otomatik okunur.
+#
+# NOT: Aşağıdaki QNBpay değerleri TEST ortamına aittir (herkese açık test
+# kimlikleri). CANLIYA geçerken QNBPAY_BASE_URL'yi portal... yapıp
+# QNBpay panelinden alınan CANLI anahtarları Render panelinden girin
+# (bu değerleri git'e koymayın).
+services:
+  - type: web
+    name: qnbpay-shopify-bridge
+    runtime: python
+    plan: starter          # ücretsiz katman uyur; ödeme için starter önerilir
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app --bind 0.0.0.0:$PORT --workers 1 --timeout 120
+    healthCheckPath: /healthz
+    envVars:
+      # --- QNBpay TEST ortamı (public test kimlikleri) ---
+      - key: QNBPAY_BASE_URL
+        value: https://test.qnbpay.com.tr/ccpayment
+      - key: QNBPAY_APP_ID
+        value: 07fb70f9d8de575f32baa6518e38c5d6
+      - key: QNBPAY_APP_SECRET
+        value: 61d97b2cac247069495be4b16f8604db
+      - key: QNBPAY_MERCHANT_KEY
+        value: $2y$10$N9IJkgazXMUwCzpn7NJrZePy3v.dIFOQUyW4yGfT3eWry6m.KxanK
+      - key: QNBPAY_MERCHANT_ID
+        value: "20158"
+      # --- Shopify (Mavruka) — GİZLİ, Render panelinden girilir ---
+      - key: SHOPIFY_SHOP_DOMAIN
+        value: mavruka.myshopify.com
+      - key: SHOPIFY_CLIENT_ID
+        value: b523cc90a0b6e00745e6313fd1ec5a38
+      - key: SHOPIFY_CLIENT_SECRET
+        sync: false        # Render panelinde "Gizli anahtar" (shpss_...) girilir
+      # --- Ara yazılım ---
+      - key: PUBLIC_BASE_URL
+        sync: false        # Render URL atandıktan sonra girilir (https://...onrender.com)
+      - key: PAY_LINK_SECRET
+        generateValue: true  # Render güçlü rastgele değer üretir

@@ -1,0 +1,2 @@
+QNBpay <-> Shopify Ara Yazilim
+Surum: v2.3 (27.07.2026) - DUZ yapi: pay.html ve result.html kokte (templates alt klasoru yok). template_folder="." kullanildi. GitHub web yuklemesinde tek surukleme ile dogru calisir.
