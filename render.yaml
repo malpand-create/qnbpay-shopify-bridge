@@ -9,7 +9,7 @@ services:
   - type: web
     name: qnbpay-shopify-bridge
     runtime: python
-    plan: starter          # ücretsiz katman uyur; ödeme için starter önerilir
+    plan: free          # ücretsiz katman uyur; ödeme için starter önerilir
     buildCommand: pip install -r requirements.txt
     startCommand: gunicorn app:app --bind 0.0.0.0:$PORT --workers 1 --timeout 120
     healthCheckPath: /healthz
