@@ -1,0 +1,1 @@
+# qnbpay-shopify-bridge
